@@ -1,0 +1,34 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at https://mozilla.org/MPL/2.0/. */
+
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+#app { display: flex; flex-direction: column; height: 100%; background: var(--bg); }
+#app.tabs-bottom { flex-direction: column-reverse; }
+#tabbar { display: flex; height: 24px; flex: none; font: 12px var(--font); user-select: none; overflow: hidden; }
+#tabbar.hidden { display: none; }
+.tab { display: flex; align-items: center; padding: 0 16px 0 12px; max-width: 220px; cursor: pointer;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  background: var(--tab-bg); color: var(--tab-fg); }
+.tab.active { background: var(--tab-active-bg); color: var(--tab-active-fg); font-weight: 600; }
+.style-powerline .tab { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%); margin-right: -6px; padding-left: 16px; }
+.style-powerline .tab:first-child { padding-left: 10px; }
+.style-slant .tab { clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); margin-right: -4px; }
+.style-plain .tab { border-right: 1px solid var(--border-inactive); }
+.tab .num { opacity: .7; margin-right: 6px; }
+#panes { position: relative; flex: 1; }
+.tabpage { position: absolute; inset: 0; display: none; }
+.tabpage.active { display: block; }
+.pane { position: absolute; box-sizing: border-box; padding: var(--pad); border: 1px solid transparent; }
+.multi .pane { border-color: var(--border-inactive); }
+.multi .pane.focused { border-color: var(--border-active); }
+.pane.hidden { display: none; }
+.pane .term { width: 100%; height: 100%; }
+.pane.flash { animation: flash .15s; }
+@keyframes flash { from { filter: invert(.2); } }
+.xterm-viewport { background: transparent !important; }
+.xterm .xterm-viewport::-webkit-scrollbar { width: 8px; }
+.xterm .xterm-viewport::-webkit-scrollbar-thumb { background: var(--border-inactive); border-radius: 4px; }
+#toast { position: fixed; right: 12px; bottom: 12px; padding: 6px 12px; border-radius: 6px; font: 12px var(--font);
+  background: var(--tab-active-bg); color: var(--tab-active-fg); opacity: 0; transition: opacity .3s; pointer-events: none; }
+#toast.show { opacity: .95; }
